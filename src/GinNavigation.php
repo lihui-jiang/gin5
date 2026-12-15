@@ -67,10 +67,10 @@ class GinNavigation implements ContainerInjectionInterface {
   /**
    * Get Navigation Admin Menu Items.
    */
-  public function getNavigationAdminMenuItems(): array {
+  public function getNavigationAdminMenuItems(string $menuID): array {
     $parameters = new MenuTreeParameters();
     $parameters->setMinDepth(2)->setMaxDepth(4)->onlyEnabledLinks();
-    $tree = $this->menuLinkTree->load('admin', $parameters);
+    $tree = $this->menuLinkTree->load($menuID, $parameters);
     $manipulators = [
       ['callable' => 'menu.default_tree_manipulators:checkAccess'],
       ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
