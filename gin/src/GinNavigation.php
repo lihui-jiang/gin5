@@ -360,9 +360,9 @@ class GinNavigation implements ContainerInjectionInterface {
    */
   public function getNavigationStructure() {
     // Get navigation items.
-    $menu['top']['create'] = $this->getNavigationCreateMenuItems();
+    $menu['top']['create'] = $this->getNavigationAdminMenuItems('baiyi'); //$this->getNavigationCreateMenuItems();
     $menu['middle']['content'] = $this->getNavigationContentMenuItems();
-    $menu['middle']['admin'] = $this->getNavigationAdminMenuItems();
+    $menu['middle']['admin'] = $this->getNavigationAdminMenuItems('admin');
     $menu['bottom']['user'] = $this->getMenuNavigationUserItems();
 
     return [
